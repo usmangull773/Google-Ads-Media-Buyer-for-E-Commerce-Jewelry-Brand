@@ -1,0 +1,1 @@
+# Google-Ads-Media-Buyer-for-E-Commerce-Jewelry-Brand
