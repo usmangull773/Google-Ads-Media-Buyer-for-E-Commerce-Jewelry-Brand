@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEVENESY · Google Ads Growth Snapshot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F4EF;
+    --card:#FFFFFF;
+    --ink:#1C1B19;
+    --muted:#6B6862;
+    --line:#EAE3D8;
+    --gold:#A9853F;
+    --gold-soft:#F0E7D7;
+    --amber:#B5502E;
+    --amber-bg:#F5E4DB;
+    --green:#3B6B4A;
+    --green-bg:#E4EDE4;
+    --shadow:0 1px 2px rgba(28,27,25,.04),0 8px 24px rgba(28,27,25,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.55;font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 24px}
+  .serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:.2px}
+  .eyebrow{
+    font-size:11.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--gold);
+  }
+  .muted{color:var(--muted)}
+
+  /* top bar */
+  .topbar{border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:13px;padding-bottom:13px;gap:16px;flex-wrap:wrap}
+  .brandmark{font-family:'Instrument Serif',serif;font-size:20px;letter-spacing:3px}
+  .topbar .role{font-size:12px;color:var(--muted);letter-spacing:.4px}
+
+  /* hero */
+  .hero{padding:26px 0 34px}
+  .hero h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;margin:12px 0 14px;max-width:20ch}
+  .hero .lead{font-size:clamp(16px,2vw,18px);color:#3a3833;max-width:60ch}
+  .note{
+    display:inline-flex;align-items:center;gap:8px;margin-top:22px;
+    font-size:13px;color:var(--muted);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+  }
+  .note .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+  /* stat strip */
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .stat{
+    flex:1 1 180px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;box-shadow:var(--shadow);
+  }
+  .stat .n{font-family:'Instrument Serif',serif;font-size:30px;line-height:1;color:var(--ink)}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+  /* sections */
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:24px}
+  .sec-head h2{font-size:clamp(24px,3.2vw,34px);line-height:1.12;margin:10px 0 8px}
+  .sec-head p{color:var(--muted);max-width:64ch;font-size:15.5px}
+
+  /* finding cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    color:var(--amber);background:var(--amber-bg);border-radius:6px;padding:4px 9px;margin-bottom:12px}
+  .fcard p{font-size:14.5px;color:#3a3833}
+  .fcard b{font-weight:600;color:var(--ink)}
+
+  /* before/after */
+  .ba{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow);margin-top:22px;overflow:hidden}
+  .ba-row{display:flex;gap:12px;flex-wrap:wrap}
+  .ba-col{flex:1 1 320px;padding:18px 20px;border-radius:10px}
+  .ba-col.before{background:#faf6f2}
+  .ba-col.after{background:var(--green-bg)}
+  .ba-col .k{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+  .before .k{color:var(--amber)} .after .k{color:var(--green)}
+  .ba-col .v{font-size:16.5px;font-weight:500}
+  .ba-cap{font-size:13px;color:var(--muted);padding:12px 12px 8px}
+
+  /* buckets */
+  .buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+  .bucket{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card);box-shadow:var(--shadow)}
+  .bucket .bn{font-family:'Instrument Serif',serif;font-size:22px;margin-bottom:8px}
+  .bucket p{font-size:14px;color:#3a3833}
+  .bucket.hl{background:var(--ink);color:#F7F4EF;border-color:var(--ink)}
+  .bucket.hl p{color:#d8d4cc}
+  .bucket.hl .bn{color:#fff}
+
+  /* plan */
+  .plan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .phase{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);position:relative}
+  .phase .days{font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--gold)}
+  .phase h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:22px;margin:6px 0 10px}
+  .phase p{font-size:14px;color:#3a3833}
+
+  /* Q&A */
+  .qa{display:grid;gap:2px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line)}
+  .qa-item{background:var(--card);padding:18px 20px}
+  .qa-item .q{font-weight:600;font-size:14.5px;margin-bottom:6px}
+  .qa-item .q::before{content:"Q ";color:var(--gold);font-family:'Instrument Serif',serif}
+  .qa-item .a{font-size:14.5px;color:#3a3833}
+
+  /* footer */
+  footer{padding:40px 0 56px;border-top:1px solid var(--line)}
+  .foot-card{background:var(--ink);color:#F7F4EF;border-radius:16px;padding:30px 28px}
+  .foot-card .fl{font-size:clamp(17px,2.4vw,21px);max-width:52ch}
+  .foot-card .sign{margin-top:18px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+  .foot-card .sign .name{font-family:'Instrument Serif',serif;font-size:22px}
+  .foot-card .sign .meta{font-size:12px;color:#b7b2a8;letter-spacing:.4px}
+
+  @media(max-width:760px){
+    .cards,.buckets,.plan{grid-template-columns:1fr}
+    .hero{padding:40px 0 30px}
+    section{padding:36px 0}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brandmark">SEVENESY</div>
+      <div class="role">Google Ads Media Buyer &nbsp;·&nbsp; Growth Snapshot</div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Google Ads · Google Shopping · Feed Strategy</span>
+      <h1 class="serif">Scaling SEVENESY profitably, beyond branded demand.</h1>
+      <p class="lead">A short teardown of your live storefront and product feed, and how I'd turn Google Shopping into a genuine new-customer engine at a ~$100 AOV and a 1.8 break-even ROAS.</p>
+      <div class="note"><span class="dot"></span> Observations taken from your public storefront and feed. The full account audit comes with access during the trial.</div>
+
+      <div class="stats">
+        <div class="stat"><div class="n">136</div><div class="l">products reviewed in your feed</div></div>
+        <div class="stat"><div class="n">17</div><div class="l">live Google ads analysed</div></div>
+        <div class="stat"><div class="n">~29</div><div class="l">active Meta ads mapped</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The starting point</span>
+        <h2 class="serif">What I already found in your feed</h2>
+        <p>Before touching a single bid, this is where the fastest, most profitable wins are sitting inside your Merchant Center feed.</p>
+      </div>
+      <div class="cards">
+        <div class="fcard">
+          <span class="tag">Brand signal</span>
+          <p>All 136 products list their brand as <b>"925 Sterling Silver, 18K Gold"</b> instead of SEVENESY. Google reads your material as your brand, which weakens brand equity in Shopping and blurs the branded vs non-branded line.</p>
+        </div>
+        <div class="fcard">
+          <span class="tag">Segmentation</span>
+          <p>Product type and tags are <b>empty across the whole catalogue</b>. With no custom labels there is no clean way to split campaigns by bestseller, margin or category, which is the exact structure this role asks for.</p>
+        </div>
+        <div class="fcard">
+          <span class="tag">Titles</span>
+          <p>Titles like <b>"Deluxe Ring"</b> carry no material, audience or intent keywords, so they quietly miss most non-branded Shopping searches that new buyers actually type.</p>
+        </div>
+      </div>
+
+      <div class="ba">
+        <div class="ba-row">
+          <div class="ba-col before">
+            <div class="k">Before · your live title</div>
+            <div class="v">Deluxe Ring</div>
+          </div>
+          <div class="ba-col after">
+            <div class="k">After · feed-optimised</div>
+            <div class="v">SEVENESY Women's Deluxe Ring, 925 Sterling Silver &amp; 18K Gold, Waterproof &amp; Tarnish-Free</div>
+          </div>
+        </div>
+        <div class="ba-cap">Same product, every keyword verified true from your own listing. It now competes for non-branded material, gift and "waterproof jewelry" searches, not just people typing your name.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Why your ROAS can look better than it is</span>
+        <h2 class="serif">The trap I'll protect you from</h2>
+        <p>Your live Google ads are mostly branded, and you are already running an "Official, The Original by SEVENESY" ad, the classic signal that resellers or dupes are bidding on your name. At the same time your ~29 sale-led Meta ads are creating that branded demand. So part of Google's revenue is demand you already paid for elsewhere. Your 1.8 break-even implies a healthy ~55% contribution margin, which means the room to grow is in non-branded and new customers, not in re-buying people who already know you. I keep three numbers separate:</p>
+      </div>
+      <div class="buckets">
+        <div class="bucket">
+          <div class="bn serif">Branded</div>
+          <p>People who already know you. Cheap and high ROAS, but not incremental growth.</p>
+        </div>
+        <div class="bucket">
+          <div class="bn serif">Non-branded</div>
+          <p>New intent from searches by material, style or gift. The real acquisition lever.</p>
+        </div>
+        <div class="bucket hl">
+          <div class="bn serif">New-customer</div>
+          <p>First-time buyers only. The number that proves the account is truly growing the business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The plan</span>
+        <h2 class="serif">First 90 days</h2>
+        <p>Fix the foundation, restructure for clarity, then scale on the numbers that actually matter.</p>
+      </div>
+      <div class="plan">
+        <div class="phase">
+          <div class="days">Days 1 – 15</div>
+          <h3>Fix &amp; protect</h3>
+          <p>Audit the account, Merchant Center, GA4 and the Shopify pixel on your Stretch theme. Rebuild the feed: brand set to SEVENESY, product types and custom labels by margin and bestseller, and your waterproof, lifetime-warranty and Buy 2 Get 1 as Merchant Center promotions and highlights. Launch a brand-defense Search line so resellers stop taking your branded clicks.</p>
+        </div>
+        <div class="phase">
+          <div class="days">Days 16 – 45</div>
+          <h3>Restructure around US new customers</h3>
+          <p>Rebuild the account on your core US market: a tight branded line, non-branded Search on material, style and gift intent, Standard Shopping, a PMax with brand exclusions, and remarketing. Set a new-customer ROAS baseline against your 1.8 break-even, so incremental revenue drives decisions, not branded demand.</p>
+        </div>
+        <div class="phase">
+          <div class="days">Days 46 – 90</div>
+          <h3>Scale on margin, then expand</h3>
+          <p>Scale budget into segments that clear margin using custom labels: bestsellers and full-price lines, not the 70%+ of your catalogue sitting on discount. Test titles, lifestyle images and landing pages. Then open markets in sequence, UK first, then Canada, Australia and New Zealand, with per-country feeds in Shopify Markets rather than the 10+ languages currently switched on.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">From your job post</span>
+        <h2 class="serif">You asked, here's my short answer</h2>
+      </div>
+      <div class="qa">
+        <div class="qa-item">
+          <div class="q">How do you separate branded and non-branded performance?</div>
+          <div class="a">A tight brand line plus a brand-defense campaign to block resellers, brand exclusions on PMax and negative-keyword carve-outs on Search and Shopping, then reporting branded, non-branded and new-customer ROAS as three separate lines each week.</div>
+        </div>
+        <div class="qa-item">
+          <div class="q">An example of improving a Google Shopping feed?</div>
+          <div class="a">The brand fix (SEVENESY, not "925 Sterling Silver, 18K Gold"), custom labels by margin and bestseller, and the title rewrite shown above, all taken from your live 136-product catalogue.</div>
+        </div>
+        <div class="qa-item">
+          <div class="q">Your approach to scaling at a ~$100 AOV?</div>
+          <div class="a">Your 1.8 break-even implies a solid ~55% margin, so I scale on new-customer ROAS and margin rather than blended numbers, and lift AOV with your "Buy 2, Get 1" and bundles surfaced directly in the feed.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-card">
+        <div class="fl serif">This is a snapshot from the outside. Give me access during the trial and I'll turn it into a full audit, with your real numbers attached.</div>
+        <div class="sign">
+          <div class="name">Usman</div>
+          <div class="meta">Prepared for SEVENESY · Google Ads Media Buyer application</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
